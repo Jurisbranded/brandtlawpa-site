@@ -53,7 +53,9 @@ header = header.replace(/<li class="([^"]*)"([^>]*)><a ([^>]*?)href="([^"]*)"/g,
 <slot name="head" />
 {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 <script is:inline define:vars={{ ga4: SITE.ga4 }}>window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};window.JB_GA4=ga4;if(/(^|\.)brandtlawpa\.com$/.test(location.hostname)){gtag('js',new Date());gtag('config',ga4);}</script>
-</head>
+    <!-- Matomo (cookieless, no consent needed; runs alongside GA4; added 2026-12-11) -->
+    <script is:inline>var _paq=window._paq=window._paq||[];_paq.push(['disableCookies']);_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u='https://matomo.jurisbranded.com/';_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','15']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);})();</script>
+  </head>
 <body class={bodyClass.replace(/\s*et_pb_recaptcha_enabled\b/, '')} data-ts-key={SITE.TURNSTILE_SITEKEY} data-phone={SITE.phone}>
 <a class="jb-skip" href="#main-content">Skip to content</a>
 <div id="page-container">
