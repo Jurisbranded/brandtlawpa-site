@@ -47,7 +47,8 @@ export function gridList(posts, page, pages, base, { meta = false, more = false 
   const cols = [[], [], []];
   posts.forEach((p, i) => {
     const f = p.featured;
-    const im = f ? `<img src="${f.grid}" srcset="${f.grid} 479w, ${f.grid} 480w " sizes="(max-width:479px) 479px, 100vw " width="400" height="250" alt="${esc(f.alt)}" decoding="async"${i === 0 && page === 1 ? ' fetchpriority="high"' : ' loading="lazy"'}>` : '';
+    const g = f && (f.grid || f.src);
+    const im = g ? `<img src="${g}" srcset="${f.grid ? `${g} 479w, ${g} 480w ` : (f.srcset || g)}" sizes="${f.grid ? '(max-width:479px) 479px, 100vw ' : '(max-width:479px) 100vw, 400px'}" width="400" height="250" alt="${esc(f.alt)}" decoding="async"${i === 0 && page === 1 ? ' fetchpriority="high"' : ' loading="lazy"'}>` : '';
     cols[i % 3].push(`<article id="post-${p.id}" class="et_pb_post clearfix et_pb_blog_item_0_${i} ${postClasses(p).replace(/^et_pb_post /, '')}">
 ${f ? `<div class="et_pb_image_container"><a class="entry-featured-image-url" href="${p.path}">${im}</a></div>` : ''}
 <h2 class="entry-title"><a href="${p.path}">${esc(p.title)}</a></h2>
